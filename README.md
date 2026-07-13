@@ -1,110 +1,110 @@
 # 🐾 PawSchedule
 
-> A mobile application for managing pet veterinary appointments, built with **Jetpack Compose** and **Kotlin** for Android.
+> Aplicación móvil para la gestión de citas veterinarias, desarrollada en **Kotlin** y **Jetpack Compose** para Android.
 
 ---
 
-## 📋 Table of Contents
+## Índice
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [API Integration](#api-integration)
-- [Screens](#screens)
-- [Running Tests](#running-tests)
-- [Authors](#authors)
-
----
-
-## Overview
-
-PawSchedule is an Android application designed to help pet owners manage veterinary appointments and keep a digital profile for each of their pets. Users can register, log in, add their pets (with photos and GPS-based home location), schedule appointments, and manage everything from a clean and intuitive interface.
+- [Descripción general](#descripción-general)
+- [Funcionalidades](#funcionalidades)
+- [Pila tecnológica](#pila-tecnológica)
+- [Arquitectura](#arquitectura)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Puesta en marcha](#puesta-en-marcha)
+- [Integración con la API](#integración-con-la-api)
+- [Pantallas](#pantallas)
+- [Ejecución de pruebas](#ejecución-de-pruebas)
+- [Autoría](#autoría)
 
 ---
 
-## Features
+## Descripción general
 
-- 🔐 **User Authentication** — Register and log in securely via a REST API backend.
-- 🐶 **Pet Management** — Add, view, and delete pets with photos, breed (fetched from external APIs), and GPS home location.
-- 📅 **Appointment Scheduling** — Create and manage vet appointments with date picker, time picker, and form validation.
-- 🗺️ **GPS Location** — Capture and store the pet's home location using device GPS.
-- 🖼️ **Photo Picker** — Attach a photo to each pet from the device gallery.
-- 📡 **Real-time Breed Data** — Fetches dog and cat breeds from [TheDogAPI](https://thedogapi.com) and [TheCatAPI](https://thecatapi.com).
-- ✅ **Form Validation** — Inline error messages with animated visibility for all input forms.
-- 🎨 **Custom Theme** — Consistent design system with a mint, orange, and lilac color palette.
-- 🔘 **Bounce Button Animation** — Spring-animated button feedback for improved UX.
+PawSchedule es una aplicación para Android concebida para ayudar a los propietarios de mascotas a gestionar sus citas veterinarias y mantener un perfil digital de cada animal. Permite registrar una cuenta, iniciar sesión, incorporar mascotas —con fotografía y ubicación domiciliaria mediante GPS—, programar citas y administrar toda esta información desde una interfaz clara e intuitiva.
 
 ---
 
-## Tech Stack
+## Funcionalidades
 
-| Layer | Technology |
+- 🔐 **Autenticación de usuarios**: registro e inicio de sesión seguros mediante un *backend* con API REST.
+- 🐶 **Gestión de mascotas**: alta, consulta y eliminación de mascotas, con fotografía, raza (obtenida de API externas) y ubicación domiciliaria por GPS.
+- 📅 **Programación de citas**: creación y administración de citas veterinarias, con selector de fecha, selector de hora y validación de los datos ingresados.
+- 🗺️ **Geolocalización**: captura y almacenamiento de la ubicación domiciliaria de la mascota mediante el GPS del dispositivo.
+- 🖼️ **Selector de fotografías**: incorporación de una imagen para cada mascota desde la galería del dispositivo.
+- 📡 **Datos de razas en tiempo real**: obtención de razas caninas y felinas a través de [TheDogAPI](https://thedogapi.com) y [TheCatAPI](https://thecatapi.com).
+- ✅ **Validación de formularios**: mensajes de error en línea, con visibilidad animada, en todos los formularios de la aplicación.
+- 🎨 **Sistema de diseño propio**: paleta cromática coherente en tonos menta, naranja y lila.
+- 🔘 **Animación de rebote en los botones**: retroalimentación visual mediante animación de resorte (*spring*) que mejora la experiencia de uso.
+
+---
+
+## Pila tecnológica
+
+| Capa | Tecnología |
 |---|---|
-| Language | Kotlin |
-| UI Framework | Jetpack Compose + Material 3 |
-| Navigation | Navigation Compose |
-| State Management | ViewModel + StateFlow |
-| Networking | Retrofit 2 + OkHttp 3 |
-| JSON Parsing | Gson |
-| Image Loading | Coil |
-| Location | Google Play Services Location |
-| Animations | Compose Animation API |
-| Testing | JUnit 4 |
-| Build System | Gradle (Kotlin DSL) |
-| Min SDK | API 26 (Android 8.0) |
-| Target SDK | API 34 (Android 14) |
+| Lenguaje | Kotlin |
+| Interfaz de usuario | Jetpack Compose + Material 3 |
+| Navegación | Navigation Compose |
+| Gestión de estado | ViewModel + StateFlow |
+| Comunicación en red | Retrofit 2 + OkHttp 3 |
+| Análisis de JSON | Gson |
+| Carga de imágenes | Coil |
+| Geolocalización | Google Play Services Location |
+| Animaciones | Compose Animation API |
+| Pruebas | JUnit 4 |
+| Sistema de compilación | Gradle (Kotlin DSL) |
+| SDK mínimo | API 26 (Android 8.0) |
+| SDK objetivo | API 34 (Android 14) |
 
 ---
 
-## Architecture
+## Arquitectura
 
-PawSchedule follows the **MVVM (Model-View-ViewModel)** pattern with a **Repository layer** that acts as the single source of truth for data.
+PawSchedule sigue el patrón **MVVM** (*Model-View-ViewModel*), complementado con una **capa de repositorio** que actúa como fuente única de verdad para los datos.
 
 ```
-UI Layer (Screens / Composables)
-        ↓ observes StateFlow
-ViewModel Layer (business logic, validation)
-        ↓ calls
-Repository Layer (data coordination)
-        ↓ calls
-Network Layer (Retrofit API services)
+Capa de interfaz (pantallas y funciones @Composable)
+        ↓ observa StateFlow
+Capa de ViewModel (lógica de negocio y validación)
+        ↓ invoca
+Capa de repositorio (coordinación de datos)
+        ↓ invoca
+Capa de red (servicios de API mediante Retrofit)
         ↓ HTTP
-Remote Backend (REST API)
+Backend remoto (API REST)
 ```
 
-Data flows **unidirectionally**: the UI reacts to state changes exposed by ViewModels via `StateFlow`. Repositories use `MutableStateFlow` internally and expose immutable `StateFlow` to the rest of the app.
+Los datos fluyen de manera **unidireccional**: la interfaz reacciona a los cambios de estado que exponen los ViewModel a través de `StateFlow`. Los repositorios emplean internamente `MutableStateFlow` y exponen `StateFlow` inmutables al resto de la aplicación.
 
 ---
 
-## Project Structure
+## Estructura del proyecto
 
 ```
 app/src/main/java/martinvergara_diegoboggle/pawschedule/
 │
 ├── data/
 │   ├── network/
-│   │   ├── RetrofitClient.kt          # OkHttp + Retrofit configuration
-│   │   ├── PawApiService.kt           # Pets & Appointments endpoints
-│   │   ├── AuthApiService.kt          # Register & Login endpoints
-│   │   ├── AuthModels.kt              # Request/Response data classes for auth
-│   │   └── BreedApiService.kt         # External Dog & Cat breed APIs
+│   │   ├── RetrofitClient.kt          # Configuración de OkHttp y Retrofit
+│   │   ├── PawApiService.kt           # Endpoints de mascotas y citas
+│   │   ├── AuthApiService.kt          # Endpoints de registro e inicio de sesión
+│   │   ├── AuthModels.kt              # Clases de solicitud/respuesta para la autenticación
+│   │   └── BreedApiService.kt         # API externas de razas caninas y felinas
 │   └── repository/
-│       ├── PetRepository.kt           # Pet data source (StateFlow + API calls)
-│       ├── AppointmentRepository.kt   # Appointment data source
-│       └── UserRepository.kt         # Local user state
+│       ├── PetRepository.kt           # Fuente de datos de mascotas (StateFlow y llamadas a la API)
+│       ├── AppointmentRepository.kt   # Fuente de datos de citas
+│       └── UserRepository.kt          # Estado local del usuario
 │
 ├── model/
-│   ├── Pet.kt                         # Pet data class
-│   ├── Appointment.kt                 # Appointment data class
-│   ├── AppointmentValidator.kt        # Pure validation logic
-│   └── User.kt                        # User data class
+│   ├── Pet.kt                         # Clase de datos de la mascota
+│   ├── Appointment.kt                 # Clase de datos de la cita
+│   ├── AppointmentValidator.kt        # Lógica pura de validación
+│   └── User.kt                        # Clase de datos del usuario
 │
 ├── navigation/
-│   ├── AppNavigation.kt               # NavHost + route definitions
-│   └── AppScreens.kt                  # Sealed class with all screen routes
+│   ├── AppNavigation.kt               # NavHost y definición de rutas
+│   └── AppScreens.kt                  # Clase sellada con las rutas de todas las pantallas
 │
 ├── ui/
 │   ├── screens/
@@ -125,125 +125,125 @@ app/src/main/java/martinvergara_diegoboggle/pawschedule/
 │   │       ├── PetListScreen.kt
 │   │       └── PetViewModel.kt
 │   ├── theme/
-│   │   ├── Color.kt                   # Custom color palette
-│   │   ├── Theme.kt                   # MaterialTheme configuration
-│   │   ├── Type.kt                    # Typography definitions
-│   │   └── Shape.kt                   # Shape definitions
-│   └── Animations.kt                  # BounceButton composable
+│   │   ├── Color.kt                   # Paleta de colores personalizada
+│   │   ├── Theme.kt                   # Configuración de MaterialTheme
+│   │   ├── Type.kt                    # Definiciones tipográficas
+│   │   └── Shape.kt                   # Definiciones de formas
+│   └── Animations.kt                  # Función @Composable BounceButton
 │
-└── MainActivity.kt                    # App entry point
+└── MainActivity.kt                    # Punto de entrada de la aplicación
 ```
 
 ---
 
-## Getting Started
+## Puesta en marcha
 
-### Prerequisites
+### Requisitos previos
 
-- Android Studio **Hedgehog** or later
+- Android Studio **Hedgehog** o una versión posterior
 - JDK 21
-- Android SDK with API 34 installed
-- A running instance of the PawSchedule backend (or update the `BASE_URL` in `RetrofitClient.kt`)
+- SDK de Android con la API 34 instalada
+- Una instancia en ejecución del *backend* de PawSchedule (o bien, actualizar `BASE_URL` en `RetrofitClient.kt`)
 
-### Installation
+### Instalación
 
-1. **Clone the repository:**
+1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/your-username/PawSchedule.git
+   git clone https://github.com/su-usuario/PawSchedule.git
    cd PawSchedule
    ```
 
-2. **Configure the backend URL:**
+2. **Configurar la URL del *backend*:**
 
-   Open `app/src/main/java/martinvergara_diegoboggle/pawschedule/data/network/RetrofitClient.kt` and update the `BASE_URL` constant to point to your backend server:
+   Abrir `app/src/main/java/martinvergara_diegoboggle/pawschedule/data/network/RetrofitClient.kt` y actualizar la constante `BASE_URL` para que apunte al servidor correspondiente:
    ```kotlin
-   private const val BASE_URL = "https://your-backend-url.com/"
+   private const val BASE_URL = "https://url-de-su-backend.com/"
    ```
 
-3. **Open in Android Studio** and let Gradle sync the project.
+3. **Abrir el proyecto en Android Studio** y esperar la sincronización de Gradle.
 
-4. **Run the app** on an emulator (API 26+) or a physical device.
+4. **Ejecutar la aplicación** en un emulador (API 26 o superior) o en un dispositivo físico.
 
-### Required Permissions
+### Permisos requeridos
 
-The following permissions are declared in `AndroidManifest.xml` and may be requested at runtime:
+Los siguientes permisos están declarados en `AndroidManifest.xml` y pueden solicitarse en tiempo de ejecución:
 
-| Permission | Purpose |
+| Permiso | Finalidad |
 |---|---|
-| `ACCESS_FINE_LOCATION` | Capturing the pet's home GPS location |
-| `ACCESS_COARSE_LOCATION` | Fallback location accuracy |
-| `INTERNET` | API calls to backend and breed APIs |
-| `ACCESS_NETWORK_STATE` | Network availability checks |
+| `ACCESS_FINE_LOCATION` | Captura de la ubicación GPS domiciliaria de la mascota |
+| `ACCESS_COARSE_LOCATION` | Precisión de respaldo para la ubicación |
+| `INTERNET` | Llamadas a la API del *backend* y a las API de razas |
+| `ACCESS_NETWORK_STATE` | Verificación de la disponibilidad de red |
 
 ---
 
-## API Integration
+## Integración con la API
 
-### Backend (PawSchedule REST API)
+### Backend (API REST de PawSchedule)
 
-The app communicates with a custom Python backend through the following endpoints:
+La aplicación se comunica con un *backend* propio, desarrollado en Python, a través de los siguientes puntos de acceso:
 
-| Method | Endpoint | Description |
+| Método | *Endpoint* | Descripción |
 |---|---|---|
-| `POST` | `/register` | Register a new user |
-| `POST` | `/login` | Authenticate an existing user |
-| `GET` | `/pets/{owner_id}` | Fetch all pets for a user |
-| `POST` | `/pets` | Create a new pet |
-| `DELETE` | `/pets/{pet_id}/{owner_id}` | Delete a pet |
-| `GET` | `/appointments/{owner_id}` | Fetch all appointments for a user |
-| `POST` | `/appointments` | Create a new appointment |
-| `DELETE` | `/appointments/{app_id}/{owner_id}` | Delete an appointment |
+| `POST` | `/register` | Registro de un nuevo usuario |
+| `POST` | `/login` | Autenticación de un usuario existente |
+| `GET` | `/pets/{owner_id}` | Obtención de todas las mascotas de un usuario |
+| `POST` | `/pets` | Creación de una nueva mascota |
+| `DELETE` | `/pets/{pet_id}/{owner_id}` | Eliminación de una mascota |
+| `GET` | `/appointments/{owner_id}` | Obtención de todas las citas de un usuario |
+| `POST` | `/appointments` | Creación de una nueva cita |
+| `DELETE` | `/appointments/{app_id}/{owner_id}` | Eliminación de una cita |
 
-### External APIs
+### API externas
 
-| API | Base URL | Usage |
+| API | URL base | Uso |
 |---|---|---|
-| TheDogAPI | `https://api.thedogapi.com/v1/` | Fetching dog breed list |
-| TheCatAPI | `https://api.thecatapi.com/v1/` | Fetching cat breed list |
+| TheDogAPI | `https://api.thedogapi.com/v1/` | Obtención del listado de razas caninas |
+| TheCatAPI | `https://api.thecatapi.com/v1/` | Obtención del listado de razas felinas |
 
 ---
 
-## Screens
+## Pantallas
 
-| Screen | Description |
+| Pantalla | Descripción |
 |---|---|
-| **Login** | Email and password authentication with error feedback |
-| **Register** | New account creation with password confirmation |
-| **Home** | List of all scheduled appointments with delete support |
-| **Add Appointment** | Form to schedule a new vet appointment with date/time pickers |
-| **Pet List** | Gallery of registered pets with circular photo display |
-| **Add Pet** | Form to register a new pet with photo, breed dropdown, and GPS location |
+| **Inicio de sesión** | Autenticación mediante correo electrónico y contraseña, con retroalimentación de errores |
+| **Registro** | Creación de una nueva cuenta con confirmación de contraseña |
+| **Inicio** | Listado de todas las citas programadas, con opción de eliminación |
+| **Agregar cita** | Formulario para programar una nueva cita veterinaria, con selectores de fecha y hora |
+| **Listado de mascotas** | Galería de las mascotas registradas, con fotografía circular |
+| **Agregar mascota** | Formulario para registrar una nueva mascota, con fotografía, menú desplegable de raza y ubicación por GPS |
 
 ---
 
-## Running Tests
+## Ejecución de pruebas
 
-The project includes unit tests for the appointment validation logic.
+El proyecto incluye pruebas unitarias para la lógica de validación de citas.
 
-To run all unit tests from the terminal:
+Para ejecutar todas las pruebas unitarias desde la terminal:
 
 ```bash
 ./gradlew test
 ```
 
-### Test Coverage
+### Cobertura de pruebas
 
-**`AppointmentValidatorTest.kt`** covers the following cases for `AppointmentValidator.validateAppointment()`:
+`AppointmentValidatorTest.kt` cubre los siguientes casos para `AppointmentValidator.validateAppointment()`:
 
-| Test | Scenario |
+| Prueba | Escenario |
 |---|---|
-| ✅ `returns TRUE when all data is correct` | All fields valid, terms accepted |
-| ❌ `returns FALSE when pet name is empty` | Pet name is blank |
-| ❌ `returns FALSE when symptoms are too short` | Symptoms description under 10 characters |
-| ❌ `returns FALSE when terms are not agreed` | Terms and conditions checkbox unchecked |
+| ✅ Devuelve `TRUE` cuando todos los datos son correctos | Todos los campos son válidos y se aceptan los términos |
+| ❌ Devuelve `FALSE` cuando el nombre de la mascota está vacío | El nombre de la mascota no fue ingresado |
+| ❌ Devuelve `FALSE` cuando los síntomas son demasiado breves | La descripción de los síntomas tiene menos de diez caracteres |
+| ❌ Devuelve `FALSE` cuando no se aceptan los términos | La casilla de términos y condiciones no está marcada |
 
 ---
 
-## Authors
+## Autoría
 
-- **Martín Vergara** — Development
-- **Diego Boggle** — Development
+- **Martín Vergara** — Desarrollo
+- **Diego Boggle** — Desarrollo
 
 ---
 
-> PawSchedule — Because every paw deserves great care.
+> PawSchedule — Porque cada mascota merece el mejor de los cuidados.
