@@ -1,4 +1,4 @@
-# 🐾 PawSchedule
+# PawSchedule
 
 > Aplicación móvil para la gestión de citas veterinarias, desarrollada en **Kotlin** y **Jetpack Compose** para Android.
 
@@ -27,15 +27,15 @@ PawSchedule es una aplicación para Android concebida para ayudar a los propieta
 
 ## Funcionalidades
 
-- 🔐 **Autenticación de usuarios**: registro e inicio de sesión seguros mediante un *backend* con API REST.
-- 🐶 **Gestión de mascotas**: alta, consulta y eliminación de mascotas, con fotografía, raza (obtenida de API externas) y ubicación domiciliaria por GPS.
-- 📅 **Programación de citas**: creación y administración de citas veterinarias, con selector de fecha, selector de hora y validación de los datos ingresados.
-- 🗺️ **Geolocalización**: captura y almacenamiento de la ubicación domiciliaria de la mascota mediante el GPS del dispositivo.
-- 🖼️ **Selector de fotografías**: incorporación de una imagen para cada mascota desde la galería del dispositivo.
-- 📡 **Datos de razas en tiempo real**: obtención de razas caninas y felinas a través de [TheDogAPI](https://thedogapi.com) y [TheCatAPI](https://thecatapi.com).
-- ✅ **Validación de formularios**: mensajes de error en línea, con visibilidad animada, en todos los formularios de la aplicación.
-- 🎨 **Sistema de diseño propio**: paleta cromática coherente en tonos menta, naranja y lila.
-- 🔘 **Animación de rebote en los botones**: retroalimentación visual mediante animación de resorte (*spring*) que mejora la experiencia de uso.
+- **Autenticación de usuarios**: registro e inicio de sesión seguros mediante un *backend* con API REST.
+- **Gestión de mascotas**: alta, consulta y eliminación de mascotas, con fotografía, raza (obtenida de API externas) y ubicación domiciliaria por GPS.
+- **Programación de citas**: creación y administración de citas veterinarias, con selector de fecha, selector de hora y validación de los datos ingresados.
+- **Geolocalización**: captura y almacenamiento de la ubicación domiciliaria de la mascota mediante el GPS del dispositivo.
+- **Selector de fotografías**: incorporación de una imagen para cada mascota desde la galería del dispositivo.
+- **Datos de razas en tiempo real**: obtención de razas caninas y felinas a través de [TheDogAPI](https://thedogapi.com) y [TheCatAPI](https://thecatapi.com).
+- **Validación de formularios**: mensajes de error en línea, con visibilidad animada, en todos los formularios de la aplicación.
+- **Sistema de diseño propio**: paleta cromática coherente en tonos menta, naranja y lila.
+- **Animación de rebote en los botones**: retroalimentación visual mediante animación de resorte (*spring*) que mejora la experiencia de uso.
 
 ---
 
@@ -232,10 +232,10 @@ Para ejecutar todas las pruebas unitarias desde la terminal:
 
 | Prueba | Escenario |
 |---|---|
-| ✅ Devuelve `TRUE` cuando todos los datos son correctos | Todos los campos son válidos y se aceptan los términos |
-| ❌ Devuelve `FALSE` cuando el nombre de la mascota está vacío | El nombre de la mascota no fue ingresado |
-| ❌ Devuelve `FALSE` cuando los síntomas son demasiado breves | La descripción de los síntomas tiene menos de diez caracteres |
-| ❌ Devuelve `FALSE` cuando no se aceptan los términos | La casilla de términos y condiciones no está marcada |
+| Devuelve `TRUE` cuando todos los datos son correctos | Todos los campos son válidos y se aceptan los términos |
+| Devuelve `FALSE` cuando el nombre de la mascota está vacío | El nombre de la mascota no fue ingresado |
+| Devuelve `FALSE` cuando los síntomas son demasiado breves | La descripción de los síntomas tiene menos de diez caracteres |
+| Devuelve `FALSE` cuando no se aceptan los términos | La casilla de términos y condiciones no está marcada |
 
 ---
 
